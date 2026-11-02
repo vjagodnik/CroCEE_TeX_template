@@ -386,6 +386,29 @@ conference.
   a point in vertical positions cannot be excluded, and line breaks depend on the fonts (see
   [Requirements](#requirements-and-compiling)).
 
+### Contributing (maintainers)
+
+Changes to the template are never made directly on `main`. `main` always holds a
+version that authors can download; each release is tagged (e.g. `4thCroCEE_1.0`).
+
+1. Create a branch from the current `main`:
+   ```
+   git checkout main
+   git pull
+   git checkout -b feature/short-description      # new function or package
+   ```
+   Branch names: `feature/...` for new functions or packages, `fix/...` for corrections,
+   `docs/...` for README and example texts, `conf/...` for a new conference edition
+   (`conference.cfg`, logo).
+2. Commit the changes on the branch and push it: `git push -u origin feature/short-description`.
+3. Open a *pull request* into `main` on GitHub. Before merging, both examples must compile
+   without errors (pdfLaTeX + BibTeX) and the compiled PDFs must be updated.
+4. After the merge, raise the version in `\ProvidesClass` of `Definitions/CroCEE.cls` and,
+   for a release, create a new tag; existing tags are not moved or changed.
+
+Changes made on Overleaf follow the same rule: synchronise Overleaf with a branch, not
+with `main`.
+
 ### Authors, credits, licence
 
 Template by Marin Grubišić and Vedran Jagodnik (University of Rijeka, Faculty of Civil
@@ -418,6 +441,10 @@ jednako. Što je uspoređeno s Wordom, a što nije, piše u odjeljku [Provjera](
 
 Pitanja i prijave grešaka: tajništvo konferencije (crocee@grad.hr) ili *Issues* na ovom
 repozitoriju.
+
+> **Napomena:** naredbe, ključevi, imena datoteka i primjeri koda u ovom odjeljku namjerno
+> su ostavljeni na engleskom, jednako kao u engleskom odjeljku – kopiraju se doslovno.
+> Na hrvatski su prevedeni samo objašnjenja i komentari iza znaka `%`.
 
 ### Datoteke
 
@@ -489,14 +516,14 @@ rastavljanje riječi; Word ga nema), `nourlunderline` (URL-ovi bez podcrtavanja)
 ### Naslov, autori, afilijacije
 
 ```latex
-\title{Naslov rada}                 % automatski velikim slovima, max. dva retka
+\title{Title of the paper}          % automatski velikim slovima, max. dva retka
 
-\author[1]{Ime Prezime}             % broj = oznaka afilijacije
-\author[1,2]{Ime Prezime}
-\author{Ime Prezime}                % bez oznake
+\author[1]{First Author}            % broj = oznaka afilijacije
+\author[1,2]{Second Author}
+\author{Third Author}               % bez oznake
 
-\affiliation[1]{Pozicija, institucija, e-mail}
-\affiliation[2]{Pozicija, institucija, e-mail}
+\affiliation[1]{Position, affiliation, e-mail address}
+\affiliation[2]{Position, affiliation, e-mail address}
 
 \begin{document}
 \maketitle
@@ -514,10 +541,10 @@ rastavljanje riječi; Word ga nema), `nourlunderline` (URL-ovi bez podcrtavanja)
 
 ```latex
 \begin{abstract}          % samo cjeloviti rad; uz opciju extended izostaviti
-250 do 300 riječi, bez referenci i jednadžbi.
+250 to 300 words, no references or equations.
 \end{abstract}
 
-\keywords{riječ1, riječ2, riječ3, riječ4}   % 4–8 ključnih riječi
+\keywords{keyword1, keyword2, keyword3, keyword4}   % 4–8 ključnih riječi
 ```
 
 U proširenom sažetku `\keywords` dolazi odmah iza `\maketitle`.
@@ -526,9 +553,9 @@ U proširenom sažetku `\keywords` dolazi odmah iza `\maketitle`.
 
 ```latex
 \section{Introduction}          % 1.     13 pt bold
-\subsection{Naslov}             % 1.1.   11 pt bold
-\subsubsection{Naslov}          % 1.1.1. 11 pt bold (najviše tri razine)
-\paragraph{Naslov} Tekst ...    % nenumerirani podebljani naslov u retku, 11 pt
+\subsection{Title}              % 1.1.   11 pt bold
+\subsubsection{Title}           % 1.1.1. 11 pt bold (najviše tri razine)
+\paragraph{Title} Text ...      % nenumerirani podebljani naslov u retku, 11 pt
 
 \section*{Acknowledgements}     % nenumerirano
 \section*{Copyrights}
@@ -562,7 +589,7 @@ linijama, bez okomitih linija i sjenčanja:
     1 & 0.116 & 0 & 0.833 & 0 \\
     \bottomrule
   \end{tabularx}
-  \tablenotes{\textbf{Notes:} objašnjenja simbola (9 pt).}   % opcionalno
+  \tablenotes{\textbf{Notes:} explanations of symbols (9 pt).}   % opcionalno
   \end{adjustwidth}
 \end{table}
 ```
@@ -582,7 +609,7 @@ za dijagrame PDF.
 ```latex
 \begin{figure}
   \centering
-  \includegraphics[width=\textwidth]{Figures/slika}
+  \includegraphics[width=\textwidth]{Figures/figure}
   \caption{a) Building plan; b) Numerical model.}
   \label{fig:model}
 \end{figure}
@@ -706,10 +733,10 @@ Zaglavlje, PDF metapodaci i primjeri teksta slijede automatski.
 Samo za održavatelje (autori ih ne mijenjaju):
 
 ```latex
-\croceeconference{ključ=vrijednost, ...}  % podaci o konferenciji, obično u Definitions/conference.cfg
-\croceeheader{redak 1}{redak 2}{redak 3}  % tri retka zaglavlja izravno (ima prednost pred cfg)
-\croceelogo{Figures/4CroCEE_logo}         % datoteka loga bez nastavka (.png ili .pdf)
-\croceesetup{ključ=vrijednost, ...}       % parametri razmaka i veličina, vidi dolje
+\croceeconference{key=value, ...}       % podaci o konferenciji, obično u Definitions/conference.cfg
+\croceeheader{line 1}{line 2}{line 3}   % tri retka zaglavlja izravno (ima prednost pred cfg)
+\croceelogo{Figures/4CroCEE_logo}       % datoteka loga bez nastavka (.png ili .pdf)
+\croceesetup{key=value, ...}            % parametri razmaka i veličina, vidi dolje
 ```
 
 Ključevi za `\croceesetup`: `linespacing`, `abstractspacing`, `captionspacing`,
@@ -781,9 +808,31 @@ aktualnim uputama za autore na stranici konferencije.
   točke u okomitim položajima, a prijelom redaka ovisi o fontovima (vidi
   [Zahtjevi](#zahtjevi-i-prevođenje)).
 
+### Doprinos (održavatelji)
+
+Izmjene predloška nikada se ne rade izravno na grani `main`. Na `main` je uvijek verzija
+koju autori mogu preuzeti; svako izdanje ima oznaku (tag), npr. `4thCroCEE_1.0`.
+
+1. Napraviti granu iz aktualnog `main`:
+   ```
+   git checkout main
+   git pull
+   git checkout -b feature/short-description      # nova funkcija ili paket
+   ```
+   Imena grana: `feature/...` za nove funkcije ili pakete, `fix/...` za ispravke,
+   `docs/...` za README i primjere teksta, `conf/...` za novo izdanje konferencije
+   (`conference.cfg`, logo).
+2. Izmjene spremiti (commit) na grani i poslati je: `git push -u origin feature/short-description`.
+3. Na GitHubu otvoriti *pull request* prema `main`. Prije spajanja oba primjera moraju se
+   prevesti bez grešaka (pdfLaTeX + BibTeX), a prevedeni PDF-ovi moraju biti ažurirani.
+4. Nakon spajanja povećati verziju u `\ProvidesClass` u `Definitions/CroCEE.cls` i, za novo
+   izdanje, napraviti novu oznaku (tag); postojeće oznake se ne pomiču i ne mijenjaju.
+
+Izmjene na Overleafu slijede isto pravilo: Overleaf se sinkronizira s granom, a ne s `main`.
+
 ### Autori, zasluge, licenca
 
-Predložak: Marin Grubišić i Vedran Jagodnik (Sveučilište u Rijeci, Građevinski fakultet), uz
+Predložak: Marin Grubišić (Sveučilište u Osijeku, Građevinski i arhitektonski fakultet)i Vedran Jagodnik (Sveučilište u Rijeci, Građevinski fakultet), uz
 pomoć Claudea (Anthropic) i Geminija (Google).
 
 - `Definitions/Elsevier.csl` nepromijenjeni je CSL stil „Elsevier (numeric, with titles)"
