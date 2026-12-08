@@ -9,7 +9,7 @@
 %%
 %%  Authors: Marin Grubišić and Vedran Jagodnik, with the assistance of
 %%           Claude (Anthropic) and Gemini (Google).
-%%           Version 6.2, October 2026.
+%%           Version 6.3, December 2026.
 %%
 %%  LaTeX re-implementation of the layout of the official MS Word templates
 %%  of the conference (full paper and extended abstract; the extended
@@ -33,7 +33,7 @@
 %% para/begin, env/.../after). \fpeval is in the kernel since 2022-06; on
 %% older kernels the xfp package provides it (harmless wrapper on newer ones).
 \NeedsTeXFormat{LaTeX2e}[2021/06/01]
-\ProvidesClass{Definitions/CroCEE}[2026/10/29 v6.2 CroCEE paper class (Palatino, exact line spacing)]
+\ProvidesClass{Definitions/CroCEE}[2026/12/08 v6.3 CroCEE paper class (Palatino, exact line spacing)]
 \RequirePackage{xfp}
 
 %% =====================================================================
