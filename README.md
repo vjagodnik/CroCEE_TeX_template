@@ -28,7 +28,7 @@ CroCEE_ExtendedAbstract.tex    extended abstract example (class option "extended
 Definitions/CroCEE.cls         document class – all formatting; do not edit
 Definitions/conference.cfg     conference data: edition, dates, place, logo (editors only)
 Definitions/packages.tex       additional packages (tikz, pgfplots, ...), loaded by the class
-trackchanges.sty               track changes for revisions (optional, see below)
+trackchanges.sty               track changes for revisions (optional, see "Track changes")
 Definitions/Elsevier.bst       BibTeX style (Elsevier numeric, with titles)
 Definitions/Elsevier.csl       the same style for Zotero / Mendeley (Word users)
 Bibliography/References.bib    example BibTeX database, one entry of each type
@@ -273,11 +273,73 @@ load packages that change the fonts, the page layout or the spacing (`geometry`,
 font packages, ...), do not change margins, font sizes or spacing, and do not modify the
 class file.
 
-**Track changes.** `trackchanges.sty` (http://trackchanges.sourceforge.net/, GPL) is included
-for marking revisions. Uncomment the two lines in the preamble of the example file:
-`\usepackage[margins]{trackchanges}` and `\addeditor{VJ}`, then use `\add[VJ]{..}`,
-`\remove[VJ]{..}`, `\change[VJ]{old}{new}` and `\note[VJ]{..}`. The option `finalnew`
-prints the accepted text without marks. Remove the package before the final submission.
+### Track changes (revisions)
+
+When a paper is revised after review, the changes can be marked directly in the PDF with
+`trackchanges.sty` (http://trackchanges.sourceforge.net/, GPL), which is included in the
+template. It is optional and is not loaded by default.
+
+**1. Switch it on.** In the preamble of your `.tex` file (before `\begin{document}`)
+uncomment the two prepared lines and put your own initials in place of `VJ`:
+
+```latex
+\usepackage[margins]{trackchanges}
+\addeditor{VJ}          % one line per person editing the paper
+\addeditor{AB}
+```
+
+Each editor declared with `\addeditor` gets their own colour. The editor in square brackets
+is optional, but without `\addeditor` the edits are not colour-coded.
+
+**2. Mark the changes in the text.**
+
+| Command | What it does |
+|---|---|
+| `\add[VJ]{new text}` | inserted text, shown coloured and underlined |
+| `\remove[VJ]{old text}` | deleted text, shown struck out (in the margin with `margins`) |
+| `\change[VJ]{old text}{new text}` | replacement: old text removed, new text inserted |
+| `\note[VJ]{comment}` | a comment for the co-authors or reviewers; not part of the text |
+| `\annote[VJ]{text}{comment}` | highlights `text` and attaches a comment to it |
+
+Example:
+
+```latex
+The maximum drift was \change[VJ]{1.2\,\%}{1.4\,\%} for the
+\add[VJ]{fully} infilled frame\remove[AB]{, as expected}.
+\note[AB]{Check against Table 2.}
+```
+
+**3. Choose how the changes are shown** (the option of `\usepackage[...]{trackchanges}`):
+
+| Option | Result |
+|---|---|
+| `margins` | added text inline; removed text and notes in the right margin (recommended) |
+| `footnotes` | added text inline; removed text and notes as numbered footnotes (default) |
+| `inline` | everything inline in the text |
+| `finalnew` | all changes **accepted**: clean new text, notes hidden |
+| `finalold` | all changes **rejected**: the original text, as before the revision |
+
+The CroCEE margin is narrow, so long notes in the `margins` mode are squeezed; if that
+bothers you, use `footnotes`. Do not use the package options `movemargins` or
+`adjustmargins` – they change the page layout.
+
+**4. Things to watch out for.**
+
+- `\cite`, `\ref` and `\eqref` inside an edit command stop the compilation with
+  "Argument of ... has an extra }". Put `\protect` in front of them:
+  `\add[VJ]{as shown in \protect\cite{key}}`, `\remove[VJ]{Fig.~\protect\ref{fig:model}}`.
+- `\color`, `\textcolor` and the commands of the `soul` package do not work inside edit
+  commands; the package `ulem` is not compatible with it at all.
+- `\emph`, `\textbf`, inline math (`$...$`) and paragraph breaks inside an edit command are
+  fine. Do not wrap whole environments (figures, tables, `equation`) in an edit command;
+  mark the change in the text around them or with `\note`.
+
+**5. Before the final submission.** Compile once with `finalnew` and check the result. Then
+the edit commands themselves have to go: either remove them by hand (keep the new text,
+delete the old one) or use the `trackchanges.py` tool from the package web page, which
+accepts or rejects the changes in the `.tex` file. Finally comment out the
+`\usepackage{trackchanges}` and `\addeditor` lines again. The submitted source must not
+contain any trackchanges commands.
 
 ### Conference name and year in the text
 
@@ -355,6 +417,7 @@ conference.
 
 - [ ] pdfLaTeX/XeLaTeX run without errors; no `[?]` in the text; no page-length warning
 - [ ] example text, example figure, the `\setbibpreamble` block and the unused `.bib` entries removed
+- [ ] no trackchanges commands left; `\usepackage{trackchanges}` commented out
 - [ ] abstract 250–300 words, 4–8 keywords, title at most two lines
 - [ ] figures at least 300 dpi at the printed size (or vector PDF)
 - [ ] `.tex`, `.bib`, figure files and the compiled PDF submitted together
@@ -461,7 +524,7 @@ CroCEE_ExtendedAbstract.tex    primjer proširenog sažetka (opcija klase "exten
 Definitions/CroCEE.cls         klasa dokumenta – cjelokupno formatiranje; ne mijenjati
 Definitions/conference.cfg     podaci o konferenciji: izdanje, datumi, mjesto, logo (uredništvo)
 Definitions/packages.tex       dodatni paketi (tikz, pgfplots, ...), učitava ih klasa
-trackchanges.sty               praćenje promjena pri reviziji (neobavezno, vidi niže)
+trackchanges.sty               praćenje promjena pri reviziji (neobavezno, vidi "Praćenje promjena")
 Definitions/Elsevier.bst       BibTeX stil literature (Elsevier numeric, with titles)
 Definitions/Elsevier.csl       isti stil za Zotero / Mendeley (korisnici Worda)
 Bibliography/References.bib    primjer BibTeX baze, po jedan zapis svake vrste
@@ -702,12 +765,72 @@ Paketi koji moraju doći iza hyperrefa, npr. `cleveref`, učitavaju se normalno 
 pakete koji mijenjaju fontove, prijelom stranice ili razmake (`geometry`, `setspace`, paketi
 fontova ...), ne mijenjati margine, veličine fontova ni razmake i ne mijenjati klasu.
 
-**Praćenje promjena.** Uz predložak je priložen `trackchanges.sty`
-(http://trackchanges.sourceforge.net/, GPL) za označavanje izmjena pri reviziji. U preambuli
-primjera odkomentirati dva retka: `\usepackage[margins]{trackchanges}` i `\addeditor{VJ}`,
-pa koristiti `\add[VJ]{..}`, `\remove[VJ]{..}`, `\change[VJ]{staro}{novo}` i
-`\note[VJ]{..}`. Opcija `finalnew` ispisuje prihvaćeni tekst bez oznaka. Prije konačne
-predaje paket ukloniti.
+### Praćenje promjena (revizija)
+
+Kad se rad nakon recenzije mijenja, izmjene se mogu označiti izravno u PDF-u paketom
+`trackchanges.sty` (http://trackchanges.sourceforge.net/, GPL) koji je priložen uz predložak.
+Paket je neobavezan i ne učitava se sam.
+
+**1. Uključivanje.** U preambuli svoje `.tex` datoteke (prije `\begin{document}`)
+odkomentirati dva pripremljena retka i umjesto `VJ` upisati svoje inicijale:
+
+```latex
+\usepackage[margins]{trackchanges}
+\addeditor{VJ}          % po jedan redak za svaku osobu koja uređuje rad
+\addeditor{AB}
+```
+
+Svaki urednik naveden s `\addeditor` dobiva svoju boju. Oznaka urednika u uglatim zagradama
+nije obavezna, ali bez `\addeditor` izmjene nisu obojene po urednicima.
+
+**2. Označavanje izmjena u tekstu.**
+
+| Naredba | Značenje |
+|---|---|
+| `\add[VJ]{novi tekst}` | dodani tekst, prikazan u boji i podcrtan |
+| `\remove[VJ]{stari tekst}` | obrisani tekst, prikazan precrtano (uz `margins` na margini) |
+| `\change[VJ]{stari tekst}{novi tekst}` | zamjena: stari tekst se briše, novi umeće |
+| `\note[VJ]{komentar}` | komentar za suautore ili recenzente; nije dio teksta |
+| `\annote[VJ]{tekst}{komentar}` | ističe `tekst` i pridružuje mu komentar |
+
+Primjer:
+
+```latex
+The maximum drift was \change[VJ]{1.2\,\%}{1.4\,\%} for the
+\add[VJ]{fully} infilled frame\remove[AB]{, as expected}.
+\note[AB]{Provjeriti s tablicom 2.}
+```
+
+**3. Način prikaza** (opcija u `\usepackage[...]{trackchanges}`):
+
+| Opcija | Rezultat |
+|---|---|
+| `margins` | dodani tekst u retku; obrisani tekst i komentari na desnoj margini (preporučeno) |
+| `footnotes` | dodani tekst u retku; obrisani tekst i komentari kao numerirane fusnote (zadano) |
+| `inline` | sve u retku, unutar teksta |
+| `finalnew` | sve izmjene **prihvaćene**: čisti novi tekst, komentari skriveni |
+| `finalold` | sve izmjene **odbačene**: izvorni tekst, kakav je bio prije revizije |
+
+Margina predloška CroCEE je uska, pa su dulji komentari u načinu `margins` stisnuti; ako to
+smeta, koristiti `footnotes`. Ne koristiti opcije paketa `movemargins` ni `adjustmargins` –
+one mijenjaju prijelom stranice.
+
+**4. Na što paziti.**
+
+- `\cite`, `\ref` i `\eqref` unutar naredbe za izmjenu prekidaju prevođenje porukom
+  "Argument of ... has an extra }". Ispred njih staviti `\protect`:
+  `\add[VJ]{as shown in \protect\cite{key}}`, `\remove[VJ]{Fig.~\protect\ref{fig:model}}`.
+- `\color`, `\textcolor` i naredbe paketa `soul` ne rade unutar naredbi za izmjenu; paket
+  `ulem` s njim uopće nije kompatibilan.
+- `\emph`, `\textbf`, matematika u retku (`$...$`) i prijelaz u novi odlomak unutar naredbe
+  za izmjenu rade normalno. Cijela okruženja (slike, tablice, `equation`) ne stavljati u
+  naredbu za izmjenu; izmjenu označiti u okolnom tekstu ili s `\note`.
+
+**5. Prije konačne predaje.** Rad jednom prevesti s opcijom `finalnew` i provjeriti
+rezultat. Zatim treba ukloniti same naredbe za izmjenu: ručno (zadržati novi tekst, obrisati
+stari) ili alatom `trackchanges.py` sa stranice paketa, koji izmjene prihvaća ili odbacuje
+izravno u `.tex` datoteci. Na kraju ponovno zakomentirati retke `\usepackage{trackchanges}` i
+`\addeditor`. Predani izvorni kod ne smije sadržavati naredbe paketa trackchanges.
 
 ### Naziv i godina konferencije u tekstu
 
@@ -785,6 +908,7 @@ aktualnim uputama za autore na stranici konferencije.
 
 - [ ] pdfLaTeX/XeLaTeX prolaze bez grešaka; u tekstu nema `[?]`; nema upozorenja o opsegu
 - [ ] uklonjeni primjer teksta, primjer slike, blok `\setbibpreamble` i nekorišteni `.bib` zapisi
+- [ ] nema preostalih naredbi paketa trackchanges; `\usepackage{trackchanges}` zakomentiran
 - [ ] sažetak 250–300 riječi, 4–8 ključnih riječi, naslov najviše dva retka
 - [ ] slike najmanje 300 dpi u tiskanoj veličini (ili vektorski PDF)
 - [ ] predani `.tex`, `.bib`, slike i prevedeni PDF zajedno
