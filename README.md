@@ -28,6 +28,7 @@ CroCEE_ExtendedAbstract.tex    extended abstract example (class option "extended
 Definitions/CroCEE.cls         document class – all formatting; do not edit
 Definitions/conference.cfg     conference data: edition, dates, place, logo (editors only)
 Definitions/packages.tex       additional packages (tikz, pgfplots, ...), loaded by the class
+trackchanges.sty               track changes for revisions (optional, see below)
 Definitions/Elsevier.bst       BibTeX style (Elsevier numeric, with titles)
 Definitions/Elsevier.csl       the same style for Zotero / Mendeley (Word users)
 Bibliography/References.bib    example BibTeX database, one entry of each type
@@ -272,6 +273,12 @@ load packages that change the fonts, the page layout or the spacing (`geometry`,
 font packages, ...), do not change margins, font sizes or spacing, and do not modify the
 class file.
 
+**Track changes.** `trackchanges.sty` (http://trackchanges.sourceforge.net/, GPL) is included
+for marking revisions. Uncomment the two lines in the preamble of the example file:
+`\usepackage[margins]{trackchanges}` and `\addeditor{VJ}`, then use `\add[VJ]{..}`,
+`\remove[VJ]{..}`, `\change[VJ]{old}{new}` and `\note[VJ]{..}`. The option `finalnew`
+prints the accepted text without marks. Remove the package before the final submission.
+
 ### Conference name and year in the text
 
 The class provides text macros filled from `Definitions/conference.cfg`, so the example
@@ -454,6 +461,7 @@ CroCEE_ExtendedAbstract.tex    primjer proširenog sažetka (opcija klase "exten
 Definitions/CroCEE.cls         klasa dokumenta – cjelokupno formatiranje; ne mijenjati
 Definitions/conference.cfg     podaci o konferenciji: izdanje, datumi, mjesto, logo (uredništvo)
 Definitions/packages.tex       dodatni paketi (tikz, pgfplots, ...), učitava ih klasa
+trackchanges.sty               praćenje promjena pri reviziji (neobavezno, vidi niže)
 Definitions/Elsevier.bst       BibTeX stil literature (Elsevier numeric, with titles)
 Definitions/Elsevier.csl       isti stil za Zotero / Mendeley (korisnici Worda)
 Bibliography/References.bib    primjer BibTeX baze, po jedan zapis svake vrste
@@ -693,6 +701,13 @@ Paketi koji moraju doći iza hyperrefa, npr. `cleveref`, učitavaju se normalno 
 `pgfplots`; ako rad treba još paketa, dodati ih tamo naredbom `\usepackage`. Ne učitavati
 pakete koji mijenjaju fontove, prijelom stranice ili razmake (`geometry`, `setspace`, paketi
 fontova ...), ne mijenjati margine, veličine fontova ni razmake i ne mijenjati klasu.
+
+**Praćenje promjena.** Uz predložak je priložen `trackchanges.sty`
+(http://trackchanges.sourceforge.net/, GPL) za označavanje izmjena pri reviziji. U preambuli
+primjera odkomentirati dva retka: `\usepackage[margins]{trackchanges}` i `\addeditor{VJ}`,
+pa koristiti `\add[VJ]{..}`, `\remove[VJ]{..}`, `\change[VJ]{staro}{novo}` i
+`\note[VJ]{..}`. Opcija `finalnew` ispisuje prihvaćeni tekst bez oznaka. Prije konačne
+predaje paket ukloniti.
 
 ### Naziv i godina konferencije u tekstu
 

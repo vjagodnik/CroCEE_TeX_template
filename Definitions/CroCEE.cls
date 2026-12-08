@@ -386,7 +386,7 @@
 %% Superscripts scaled and raised according to Section 1.8
 \def\@textsuperscript#1{{\m@th
   \edef\crocee@supsize{\strip@pt\dimexpr\crocee@sup@scale\dimexpr\f@size\p@\relax\relax}%
-  \raise\crocee@sup@raise\dimexpr\f@size\p@\relax
+  \leavevmode\raise\crocee@sup@raise\dimexpr\f@size\p@\relax
   \hbox{\fontsize{\crocee@supsize}{\z@}\selectfont#1}}}
 
 %% =====================================================================
